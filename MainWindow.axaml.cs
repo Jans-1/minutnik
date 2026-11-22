@@ -64,14 +64,14 @@ public partial class MainWindow : Window
         {
             _timer.Stop();
             _isRunning = false;
-            StartPauseButton.Content = "Start";
+            StartPauseButton.Content = "Wznów";
         }
         else
         {
             ReadDurations();
             _timer.Start();
             _isRunning = true;
-            StartPauseButton.Content = "Pause";
+            StartPauseButton.Content = "Pauza";
         }
     }
 
@@ -101,7 +101,7 @@ public partial class MainWindow : Window
 
     private void UpdateDisplay()
     {
-        PhaseText.Text = _isWorkPhase ? "Praca" : "Break";
+        PhaseText.Text = _isWorkPhase ? "Praca" : "Przerwa";
         TimerText.Text = _remainingTime.ToString(@"mm\:ss");
         CycleCounterText.Text = $"Skończone cykle: {_completedCycles}";
     }
