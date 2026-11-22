@@ -38,18 +38,19 @@ public partial class MainWindow : Window
             return;
         }
 
-        _timer.Stop();
-        _isRunning = false;
-        StartPauseButton.Content = "Start";
-
         if (_isWorkPhase)
         {
             _completedCycles++;
+            ReadDurations();
             _isWorkPhase = false;
             _remainingTime = TimeSpan.FromMinutes(_breakMinutes);
         }
         else
         {
+            _timer.Stop();
+            _isRunning = false;
+            StartPauseButton.Content = "Start";
+            ReadDurations();
             _isWorkPhase = true;
             _remainingTime = TimeSpan.FromMinutes(_workMinutes);
         }
