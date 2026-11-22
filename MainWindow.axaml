@@ -38,6 +38,8 @@
                            VerticalAlignment="Center" />
             </StackPanel>
 
+            <ListBox Name="HistoryList" Height="110" />
+
             <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
                 <StackPanel Spacing="4">
                     <TextBlock Text="Praca (min)" Foreground="#94A3B8" />
