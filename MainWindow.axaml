@@ -15,13 +15,15 @@
         <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
             <StackPanel Spacing="4">
                 <TextBlock Text="Praca (min)" />
-                <TextBox x:Name="WorkMinutesInput" Text="25" Width="90" />
+                <TextBox x:Name="WorkMinutesInput" Text="25" Width="90" TextChanged="OnDurationTextChanged" />
             </StackPanel>
             <StackPanel Spacing="4">
                 <TextBlock Text="Przerwa (min)" />
-                <TextBox x:Name="BreakMinutesInput" Text="5" Width="90" />
+                <TextBox x:Name="BreakMinutesInput" Text="5" Width="90" TextChanged="OnDurationTextChanged" />
             </StackPanel>
         </StackPanel>
+
+        <TextBlock x:Name="ValidationText" Text="" FontSize="12" Foreground="#F87171" HorizontalAlignment="Center" />
 
         <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
             <Button x:Name="StartPauseButton" Content="Start" Width="100" HorizontalContentAlignment="Center" Click="OnStartPauseClick" />

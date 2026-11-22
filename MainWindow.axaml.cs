@@ -13,6 +13,7 @@ public partial class MainWindow : Window
     private double _breakMinutes = 5;
     private bool _isWorkPhase = true;
     private bool _isRunning;
+    private bool _hasStarted;
     private int _completedCycles;
 
     public MainWindow()
@@ -49,6 +50,7 @@ public partial class MainWindow : Window
         {
             _timer.Stop();
             _isRunning = false;
+            _hasStarted = false;
             StartPauseButton.Content = "Start";
             ReadDurations();
             _isWorkPhase = true;
@@ -68,10 +70,17 @@ public partial class MainWindow : Window
         }
         else
         {
-            ReadDurations();
+            if (!_hasStarted)
+            {
+                ReadDurations();
+                _remainingTime = TimeSpan.FromMinutes(_isWorkPhase ? _workMinutes : _breakMinutes);
+                _hasStarted = true;
+            }
+
             _timer.Start();
             _isRunning = true;
             StartPauseButton.Content = "Pauza";
+            UpdateDisplay();
         }
     }
 
@@ -79,6 +88,7 @@ public partial class MainWindow : Window
     {
         _timer.Stop();
         _isRunning = false;
+        _hasStarted = false;
         _isWorkPhase = true;
         ReadDurations();
         _remainingTime = TimeSpan.FromMinutes(_workMinutes);
@@ -86,17 +96,40 @@ public partial class MainWindow : Window
         UpdateDisplay();
     }
 
+    private void OnDurationTextChanged(object? sender, TextChangedEventArgs e)
+    {
+        if (WorkMinutesInput is null || BreakMinutesInput is null || TimerText is null || ValidationText is null)
+        {
+            return;
+        }
+
+        ReadDurations();
+
+        if (!_isRunning && !_hasStarted)
+        {
+            _remainingTime = TimeSpan.FromMinutes(_isWorkPhase ? _workMinutes : _breakMinutes);
+            UpdateDisplay();
+        }
+    }
+
     private void ReadDurations()
     {
-        if (double.TryParse(WorkMinutesInput.Text?.Trim(), out double work) && work > 0)
+        bool workValid = double.TryParse(WorkMinutesInput.Text?.Trim(), out double work) && work > 0;
+        bool breakValid = double.TryParse(BreakMinutesInput.Text?.Trim(), out double brk) && brk > 0;
+
+        if (workValid)
         {
             _workMinutes = work;
         }
 
-        if (double.TryParse(BreakMinutesInput.Text?.Trim(), out double brk) && brk > 0)
+        if (breakValid)
         {
             _breakMinutes = brk;
         }
+
+        ValidationText.Text = workValid && breakValid
+            ? string.Empty
+            : "Wpisz poprawną liczbę dodatnią.";
     }
 
     private void UpdateDisplay()
