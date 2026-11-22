@@ -134,8 +134,9 @@ public partial class MainWindow : Window
 
     private void UpdateDisplay()
     {
+        int totalMinutes = (int)_remainingTime.TotalMinutes;
         PhaseText.Text = _isWorkPhase ? "Praca" : "Przerwa";
-        TimerText.Text = _remainingTime.ToString(@"mm\:ss");
+        TimerText.Text = $"{totalMinutes:00}:{_remainingTime.Seconds:00}";
         CycleCounterText.Text = $"Skończone cykle: {_completedCycles}";
     }
 }

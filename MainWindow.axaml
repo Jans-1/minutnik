@@ -2,32 +2,77 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="420" d:DesignHeight="360"
+        mc:Ignorable="d" d:DesignWidth="460" d:DesignHeight="480"
         x:Class="minutnik.MainWindow"
         Title="Minutnik"
-        Width="420"
-        Height="360">
-    <StackPanel Margin="24" Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Center">
-        <TextBlock x:Name="PhaseText" Text="Praca" FontSize="20" HorizontalAlignment="Center" />
-        <TextBlock x:Name="TimerText" Text="25:00" FontSize="48" FontWeight="Bold" HorizontalAlignment="Center" />
-        <TextBlock x:Name="CycleCounterText" Text="Skończone cykle: 0" FontSize="16" HorizontalAlignment="Center" />
+        Width="460"
+        Height="480"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F172A">
+    <Border Background="#1E293B"
+            BorderBrush="#334155"
+            BorderThickness="1"
+            CornerRadius="12"
+            Padding="24"
+            Margin="20"
+            VerticalAlignment="Center">
+        <StackPanel Spacing="14">
+            <TextBlock x:Name="PhaseText"
+                       Text="Praca"
+                       FontSize="20"
+                       FontWeight="SemiBold"
+                       Foreground="#7DD3FC"
+                       HorizontalAlignment="Center" />
 
-        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
-            <StackPanel Spacing="4">
-                <TextBlock Text="Praca (min)" />
-                <TextBox x:Name="WorkMinutesInput" Text="25" Width="90" TextChanged="OnDurationTextChanged" />
+            <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock x:Name="TimerText"
+                           Text="25:00"
+                           FontSize="48"
+                           FontWeight="Bold"
+                           Foreground="#F8FAFC"
+                           VerticalAlignment="Center" />
+                <TextBlock x:Name="CycleCounterText"
+                           Text="Skończone cykle: 0"
+                           FontSize="16"
+                           Foreground="#CBD5E1"
+                           VerticalAlignment="Center" />
             </StackPanel>
-            <StackPanel Spacing="4">
-                <TextBlock Text="Przerwa (min)" />
-                <TextBox x:Name="BreakMinutesInput" Text="5" Width="90" TextChanged="OnDurationTextChanged" />
+
+            <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Praca (min)" Foreground="#94A3B8" />
+                    <TextBox x:Name="WorkMinutesInput"
+                             Text="25"
+                             Width="100"
+                             TextChanged="OnDurationTextChanged" />
+                </StackPanel>
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Przerwa (min)" Foreground="#94A3B8" />
+                    <TextBox x:Name="BreakMinutesInput"
+                             Text="5"
+                             Width="100"
+                             TextChanged="OnDurationTextChanged" />
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock x:Name="ValidationText"
+                       Text=""
+                       FontSize="12"
+                       Foreground="#F87171"
+                       HorizontalAlignment="Center" />
+
+            <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                <Button x:Name="StartPauseButton"
+                        Content="Start"
+                        Width="110"
+                        HorizontalContentAlignment="Center"
+                        Click="OnStartPauseClick" />
+                <Button x:Name="ResetButton"
+                        Content="Reset"
+                        Width="110"
+                        HorizontalContentAlignment="Center"
+                        Click="OnResetClick" />
             </StackPanel>
         </StackPanel>
-
-        <TextBlock x:Name="ValidationText" Text="" FontSize="12" Foreground="#F87171" HorizontalAlignment="Center" />
-
-        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
-            <Button x:Name="StartPauseButton" Content="Start" Width="100" HorizontalContentAlignment="Center" Click="OnStartPauseClick" />
-            <Button x:Name="ResetButton" Content="Reset" Width="100" HorizontalContentAlignment="Center" Click="OnResetClick" />
-        </StackPanel>
-    </StackPanel>
+    </Border>
 </Window>
