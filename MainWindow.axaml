@@ -2,8 +2,30 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="420" d:DesignHeight="360"
         x:Class="minutnik.MainWindow"
-        Title="minutnik">
-    Welcome to Avalonia!
+        Title="Minutnik"
+        Width="420"
+        Height="360">
+    <StackPanel Margin="24" Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock x:Name="PhaseText" Text="Praca" FontSize="20" HorizontalAlignment="Center" />
+        <TextBlock x:Name="TimerText" Text="25:00" FontSize="48" FontWeight="Bold" HorizontalAlignment="Center" />
+        <TextBlock x:Name="CycleCounterText" Text="Skończone cykle: 0" FontSize="16" HorizontalAlignment="Center" />
+
+        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Praca (min)" />
+                <TextBox x:Name="WorkMinutesInput" Text="25" Width="90" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <TextBlock Text="Przerwa (min)" />
+                <TextBox x:Name="BreakMinutesInput" Text="5" Width="90" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+            <Button x:Name="StartPauseButton" Content="Start" Width="100" HorizontalContentAlignment="Center" Click="OnStartPauseClick" />
+            <Button x:Name="ResetButton" Content="Reset" Width="100" HorizontalContentAlignment="Center" Click="OnResetClick" />
+        </StackPanel>
+    </StackPanel>
 </Window>
