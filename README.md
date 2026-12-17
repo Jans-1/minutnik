@@ -75,3 +75,10 @@ Poniżej rozbiór `prompt.txt` z pokazu w lekcji 2a („Na żywo: agent buduje a
 
 Najmniej jest linii z kategorii **po czym poznać, że skończone** (tylko 1 na 15), ponieważ prompt sprawdza wyłącznie, czy projekt się buduje i uruchamia, a w ogóle nie podaje, po czym zweryfikować działanie samych fiszek, zapisu czy powtórek.
 
+## Zadanie 4.1 — Reset w środku przerwy (licznik cykli)
+
+- **Co program robi dzisiaj:** Po zakończeniu czasu pracy licznik `_completedCycles` rośnie od razu o 1 (w `OnTimerTick`, zanim zacznie się przerwa) i dopisuje wpis do historii. Kiedy w środku przerwy kliknę „Reset”, metoda `OnResetClick` zatrzymuje zegar, wraca do fazy „Praca”, przywraca pełny czas pracy i etykietę „Start”, ale **zostawia licznik skończonych cykli (i listę historii) bez zmian** — cykl pozostaje policzony.
+- **Czyja to decyzja:** **Modelu.** W siedmiu zasadach z budowy 1 nie było ani słowa o tym, w którym momencie cykl ma być zaliczany ani czy „Reset” ma cofać lub zerować licznik. Model sam zdecydował, że resetuje tylko fazę i zegar, a ja przyjąłem ten kod bez sprawdzania tego przypadku.
+- **Moja odpowiedź (co ma się stać):** Licznik cykli powinien **zostać bez zmian**. Skoro pełny czas pracy już się skończył, wcześniejsze przerwanie przerwy przyciskiem „Reset” nie powinno odbierać zaliczonego cyklu — ma jedynie przerwać przerwę i ustawić zegar na początek następnej fazy pracy. W tym jednym punkcie przypadek z kodu pokrywa się z tym, czego chcę, ale dopiero teraz jest to świadoma decyzja, a nie domysł modelu.
+
+
