@@ -38,3 +38,40 @@ Test wykonany w polu „Praca (min)” na Windowsie z polskimi ustawieniami regi
 ## Własną ręką: historia cykli
 
 Dopisanie listy historii zajęło ok. 14 minut (razem z testem na 1-minutowym cyklu). Najwięcej czasu zajęło znalezienie dokładnego miejsca zwiększania `_completedCycles` i sprawdzenie, dlaczego `List<string>` wymagało dopisania `using System.Collections.Generic;` na górze pliku.
+
+---
+
+## Zadanie 4.1 — Rozbiór promptu z pokazu
+
+Poniżej rozbiór `prompt.txt` z pokazu w lekcji 2a („Na żywo: agent buduje aplikację”). Każda merytoryczna linia/punkt promptu (bez pustych linii i trzech nagłówków sekcji) została oznaczona jednym z trzech znaczników: **[CO]** (co ma powstać), **[JAK]** (jaki język, biblioteka, gdzie plik, jak pracować) albo **[PO CZYM POZNAĆ]** (po czym poznać, że skończone).
+
+- **[CO]** `Build a desktop flashcard application called "Fiszki" for learning vocabulary.`
+
+*Stack — fixed, do not change it:*
+- **[JAK]** `- C# on .NET 8, WPF, Windows.`
+- **[JAK]** `- Create the project in the current directory (it is already created and empty). The project name is Fiszki.`
+- **[JAK]** `- No external NuGet packages unless you decide one is truly necessary. If you add one, record why in DECISIONS.md.`
+
+*Functional requirements:*
+- **[CO]** `1. The user can create decks (for example "Angielski — unit 3") and delete them. In the Polish UI a deck is called "zestaw" (plural "zestawy") — do not use the word "talia".`
+- **[CO]** `2. Inside a deck the user can add, edit and delete cards. A card has a front (question) and a back (answer).`
+- **[CO]** `3. Review mode: the app shows the front of a card and a text box where the user types the answer. Next to it is a "Sprawdź" button, which is disabled until the user has typed something. After "Sprawdź" the app shows the correct back and says whether the typed answer matched. How strict the comparison is (letter case, spaces, diacritics) — you decide, and record it. Then the user marks the card "Umiem" or "Nie umiem". Cards marked "Nie umiem" must come back sooner than cards marked "Umiem". How much sooner — you decide.`
+- **[CO]** `4. Everything persists between runs of the application. Storage format and location — you decide.`
+- **[CO]** `5. The list of decks shows, for each deck, how many cards are due for review today.`
+- **[CO]** `6. On first run the app must not start empty: create three example decks, each pre-filled with a few sample cards, so there is something to try immediately. Seed them only when no saved data exists yet.`
+- **[CO]** `7. The app has an "Instrukcja" button. It shows, in Polish, a short guide: how to use the app and how the review scheduling logic works (when a card comes back after "Umiem" and after "Nie umiem").`
+- **[CO]** `8. All UI text is in Polish, with correct diacritics (ą ć ę ł ń ó ś ź ż), wherever Polish spelling requires them.`
+
+*Rules:*
+- **[JAK]** `- Do not ask questions. When something is unspecified, decide yourself and record the decision in DECISIONS.md in the project directory — one line per decision, each naming the alternative you rejected.`
+- **[PO CZYM POZNAĆ]** ``- The task is done when `dotnet build` finishes with no errors and `dotnet run` starts the application. Verify this yourself before you finish; you may close the window afterwards.``
+- **[JAK]** `- At the end, write README.md in Polish: how to run the application, and what you did not manage to do.`
+
+### Podsumowanie rozbioru
+
+- **Co ma powstać (`CO`):** 9
+- **Jak (`JAK`):** 5
+- **Po czym poznać, że skończone (`PO CZYM POZNAĆ`):** 1
+
+Najmniej jest linii z kategorii **po czym poznać, że skończone** (tylko 1 na 15), ponieważ prompt sprawdza wyłącznie, czy projekt się buduje i uruchamia, a w ogóle nie podaje, po czym zweryfikować działanie samych fiszek, zapisu czy powtórek.
+
